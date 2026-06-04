@@ -13,8 +13,6 @@ app.set("view engine", "ejs")
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
-// ==================== AUTH ====================
-
 app.get("/", (req, res) => {
     res.redirect("/login")
 })
@@ -47,7 +45,6 @@ app.get("/logout", (req, res) => {
     res.redirect("/login")
 })
 
-// ==================== DASHBOARD ====================
 
 app.get("/dashboard", async (req, res) => {
     const username = req.query.user
@@ -62,7 +59,6 @@ app.get("/dashboard", async (req, res) => {
     res.render("dashboard", { user, bmi, bmiCategory })
 })
 
-// ==================== BMI ====================
 
 app.get("/bmicalculator", (req, res) => {
     const username = req.query.user
@@ -80,7 +76,6 @@ app.post("/bmicalculator", (req, res) => {
     res.render("bmicalculator", { user, bmi, bmiCategory })
 })
 
-// ==================== AI WORKOUT ====================
 
 app.get("/workout", (req, res) => {
     const username = req.query.user
@@ -111,8 +106,6 @@ app.post("/workout", async (req, res) => {
         res.render("workout", { user, plan: "Error generating plan. Please try again." })
     }
 })
-// ==================== AI DIET ====================
-
 app.get("/diet", (req, res) => {
     const username = req.query.user
     res.render("diet", { user: username })
@@ -137,8 +130,6 @@ app.post("/diet", async (req, res) => {
         res.render("diet", { user, plan: "Error generating plan. Please try again." })
     }
 })
-// ==================== PROGRESS ====================
-
 app.get("/progress", async (req, res) => {
     const username = req.query.user
     const records = await Progress.find({ userid: username }).sort({ date: 1 })
@@ -153,7 +144,7 @@ app.post("/progress", async (req, res) => {
     res.redirect("/progress?user=" + user)
 })
 
-// ==================== WATER ====================
+
 
 const waterCount = {}
 
@@ -175,7 +166,7 @@ app.post("/water/reset", (req, res) => {
     res.redirect("/water?user=" + user)
 })
 
-// ==================== START ====================
+
 
 app.listen(process.env.PORT, () => {
     console.log(`Server running on port ${process.env.PORT}`)
