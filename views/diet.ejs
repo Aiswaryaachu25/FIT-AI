@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diet - FitAI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #fafafb; color: rgb(5, 5, 5); }
+        nav { background: #f4742a; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; }
+        nav h1 { color: #f8f7f2; font-size: 22px; }
+        .back { color: #f8f5f5; text-decoration: none; font-size: 14px; border: 1px solid #f9f5f5; padding: 8px 16px; border-radius: 8px; }
+        .back:hover { color: rgb(8, 8, 8); border-color: rgb(43, 40, 40); }
+        .container { max-width: 700px; margin: 0 auto; padding: 40px 20px; }
+        h2 { margin-bottom: 24px; font-size: 22px; }
+        button { padding: 13px 28px; background: #ec872f; color: #f4f4f5; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; margin-bottom: 30px; }
+        .result { background: #ead3a5;font-weight: bolder; padding: 28px; border-radius: 16px; line-height: 1.8; color: #0b0b0b; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>💪 FitAI</h1>
+        <a href="/dashboard?user=<%= user %>" class="back">← Dashboard</a>
+    </nav>
+    <div class="container">
+        <h2>🥗 AI Diet Plan</h2>
+        <form action="/diet" method="POST">
+            <input type="hidden" name="user" value="<%= user %>" />
+            <button type="submit">Generate My Diet Plan</button>
+        </form>
+        <% if (typeof plan !== 'undefined') { %>
+        <div class="result"><%= plan %></div>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - FitAI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #fefeff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: #e67e35;
+            padding: 40px;
+            border-radius: 16px;
+            width: 420px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        .logo { text-align: center; font-size: 50px; margin-bottom: 10px; }
+        h1 { text-align: center; color: white; margin-bottom: 6px; font-size: 26px; }
+        p.sub { text-align: center; color: #2b2929; margin-bottom: 28px; font-size: 14px; }
+        label { display: block; margin-bottom: 5px; color: #f8f8f8; font-size: 13px; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: #eeeef1;
+            color: rgb(27, 27, 27);
+        }
+        input:focus, select:focus { border-color: #373737; }
+        .row { display: flex; gap: 12px; }
+        .row div { flex: 1; }
+        button {
+            width: 100%;
+            padding: 13px;
+            background:#b75602;;
+            color: #edebe4;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background:rgb(188, 26, 26)  }
+        .link { text-align: center; margin-top: 18px; font-size: 14px; color: #2b2929; }
+        .link a { color: #e6eeec; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+
+        <div class="logo">💪</div>
+        <h1>FitAI</h1>
+        <p class="sub">Create your account</p>
+
+        <form action="/signup" method="POST">
+
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Your name" required />
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="your@email.com" required />
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Password" required />
+            
+            <div class="row">
+                <div>
+                    <label>Height (cm)</label>
+                    <input type="number" name="height" placeholder="e.g. 170" required />
+                </div>
+                <div>
+                    <label>Weight (kg)</label>
+                    <input type="number" name="weight" placeholder="e.g. 65" required />
+                </div>
+            </div>
+            <label>Your Goal</label>
+            <select name="goal">
+                <option value="lose weight">Lose Weight</option>
+                <option value="build muscle">Build Muscle</option>
+                <option value="stay fit">Stay Fit</option>
+            </select>
+            <button type="submit">Register</button>
+        </form>
+        <div class="link">Already have an account? <a href="/login">Login</a></div>
+    </div>
+</body>
+</html>

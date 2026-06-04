@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Progress - FitAI</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #fdfdff; color: rgb(2, 1, 1); }
+        nav { background: #f4742a; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; }
+        nav h1 { color: #e6edeb; font-size: 22px; }
+        .back { color: #f7f4f4; text-decoration: none; font-size: 14px; border: 1px solid #fffdfd; padding: 8px 16px; border-radius: 8px; }
+        .back:hover { color: rgb(39, 32, 32); border-color: rgb(104, 101, 101); }
+        .container { max-width: 700px; margin: 0 auto; padding: 40px 20px; }
+        h2 { margin-bottom: 24px; font-size: 22px; }
+        .log-form { background: #e4f5a2; padding: 24px; border-radius: 12px; margin-bottom: 30px; display: flex; gap: 12px; align-items: flex-end; }
+        .log-form div { flex: 1; }
+        label { display: block; margin-bottom: 5px; color: #710303; font-size: 13px; }
+        input { width: 100%; padding: 12px; border: 1px solid #333; border-radius: 8px; font-size: 14px; outline: none; background: #f3f3f7; color: rgb(27, 20, 20); }
+        input:focus { border-color: #d49e21; }
+        button { padding: 12px 24px; background: #f1a81f; color: #f1f1f4; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; font-weight: bold; white-space: nowrap; }
+        .chart-box { background: #aafab4; padding: 24px; border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>💪 FitAI</h1>
+        <a href="/dashboard?user=<%= user %>" class="back">← Dashboard</a>
+    </nav>
+    <div class="container">
+        <h2>📈 Progress Tracker</h2>
+        <div class="log-form">
+            <form action="/progress" method="POST" style="display:flex; gap:12px; width:100%; align-items:flex-end;">
+                <input type="hidden" name="user" value="<%= user %>" />
+                <div>
+                    <label>Log Today's Weight (kg)</label>
+                    <input type="number" name="weight" placeholder="e.g. 65" required />
+                </div>
+                <button type="submit">Log Weight</button>
+            </form>
+        </div>
+        <div class="chart-box">
+            <canvas id="progressChart"></canvas>
+        </div>
+    </div>
+    <script>
+        const labels = <%- JSON.stringify(dates) %>
+        const data = <%- JSON.stringify(weights) %>
+        const ctx = document.getElementById('progressChart').getContext('2d')
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Weight (kg)',
+                    data: data,
+                    borderColor: 'green',
+                    backgroundColor: 'beige',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                plugins: { legend: { labels: { color: 'black' } } },
+                scales: {
+                    x: { ticks: { color: 'black' }, grid: { color: '#333' } },
+                    y: { ticks: { color: 'black' }, grid: { color: '#333' } }
+                }
+            }
+        })
+    </script>
+</body>
+</html>

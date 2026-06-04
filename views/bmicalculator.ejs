@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BMI - FitAI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f7f7fa; color: white; }
+        nav { background: #f4742a; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; }
+        nav h1 { color: #f4f6f6; font-size: 22px; }
+        .back { color: #fdfbfb; text-decoration: none; font-size: 14px; border: 1px solid #f2efef; padding: 8px 16px; border-radius: 8px; }
+        .back:hover { color: rgb(83, 80, 80); border-color: rgb(26, 22, 22); }
+        .container { display: flex; justify-content: center; padding: 50px 20px; }
+        .card { background: #f88c00; padding: 40px; border-radius: 16px; width: 420px; }
+        h2 { margin-bottom: 24px; font-size: 22px; }
+        label { display: block; margin-bottom: 5px; color: #1a0c0c; font-size: 13px; }
+        input { width: 100%; padding: 12px; margin-bottom: 18px; border: 1px solid #333; border-radius: 8px; font-size: 14px; outline: none; background: #f1f1f3; color: rgb(115, 73, 4); }
+        input:focus { border-color: #868888; }
+        button { width: 100%; padding: 13px; background: #f7f9f9; color: #411e04; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        .result { margin-top: 24px; background: #f5f0aa; padding: 20px; border-radius: 12px; text-align: center; }
+        .result h3 { font-size: 36px; color: #c35404; margin-bottom: 8px; }
+        .result p { color: #520202; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>💪 FitAI</h1>
+        <a href="/dashboard?user=<%= user %>" class="back">← Dashboard</a>
+    </nav>
+    <div class="container">
+        <div class="card">
+            <h2>🔢 BMI Calculator</h2>
+            <form action="/bmicalculator" method="POST">
+                <input type="hidden" name="user" value="<%= user %>" />
+                <label>Height (cm)</label>
+                <input type="number" name="height" placeholder="e.g. 170" required />
+                <label>Weight (kg)</label>
+                <input type="number" name="weight" placeholder="e.g. 65" required />
+                <button type="submit">Calculate BMI</button>
+            </form>
+            <% if (typeof bmi !== 'undefined') { %>
+            <div class="result">
+                <h3><%= bmi %></h3>
+                <p><%= bmiCategory %></p>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workout - FitAI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f3f3f7; color: rgb(30, 1, 1); }
+        nav { background: #f4742a; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; }
+        nav h1 { color: #fcfffe; font-size: 22px; }
+        .back { color: #f4f3f3; text-decoration: none; font-size: 14px; border: 1px solid #f9f6f6; padding: 8px 16px; border-radius: 8px; }
+        .back:hover { color: rgb(51, 51, 49); border-color: rgb(66, 64, 64); }
+        .container { max-width: 700px; margin: 0 auto; padding: 40px 20px; }
+        h2 { margin-bottom: 24px; font-size: 22px; }
+        button { padding: 13px 28px; background: #ef9221; color: #fefcfe; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; margin-bottom: 30px; }
+        .result { background: #ece8b6; padding: 28px; border-radius: 16px; line-height: 1.8; color: #201c1c; white-space: pre-wrap; }
+        .loading { color: #f1eeee; font-size: 14px;font-size: larger; }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>💪 FitAI</h1>
+        <a href="/dashboard?user=<%= user %>" class="back">← Dashboard</a>
+    </nav>
+    <div class="container">
+        <h2>🏋️ AI Workout Plan</h2>
+        <form action="/workout" method="POST">
+            <input type="hidden" name="user" value="<%= user %>" />
+            <button type="submit">Generate My Workout Plan</button>
+        </form>
+        <% if (typeof plan !== 'undefined') { %>
+        <div class="result"><%= plan %></div>
+        <% } %>
+    </div>
+</body>
+</html>

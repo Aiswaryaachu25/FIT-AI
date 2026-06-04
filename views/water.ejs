@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Water - FitAI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #fefeff; color: rgb(7, 1, 100); }
+        nav { background: #ee7a37; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; }
+        nav h1 { color: #f8f9f9; font-size: 22px; }
+        .back { color: #fdfcfc; text-decoration: none; font-size: 14px; border: 1px solid #f8f5f5; padding: 8px 16px; border-radius: 8px; }
+        .back:hover { color: rgb(62, 61, 61); border-color: rgb(10, 7, 7); }
+        .container { display: flex; justify-content: center; padding: 50px 20px; }
+        .card { background: #4093ec; padding: 40px; border-radius: 16px; width: 420px; text-align: center; }
+        h2 { margin-bottom: 24px; font-size: 22px; }
+        .count { font-size: 80px; margin: 20px 0; }
+        .glasses { font-size: 32px; margin-bottom: 24px; letter-spacing: 4px; }
+        .goal { color: #dccdcd; margin-bottom: 30px; font-size: 14px; }
+        .btns { display: flex; gap: 12px; justify-content: center; }
+        button { padding: 13px 28px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        .btn-add { background: #fdffff; color: #274e8a; }
+        .btn-reset { background: transparent; color: #f9f9f9; border: 1px solid #fdfafa; }
+        .btn-reset:hover { color: rgb(7, 6, 6); border-color: rgb(28, 21, 21); }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>💪 FitAI</h1>
+        <a href="/dashboard?user=<%= user %>" class="back">← Dashboard</a>
+    </nav>
+    <div class="container">
+        <div class="card">
+            <h2>💧 Water Tracker</h2>
+            <div class="count"><%= glasses %></div>
+            <div class="glasses">
+                <% for(let i = 0; i < glasses; i++) { %>💧<% } %>
+            </div>
+            <p class="goal">Goal: 8 glasses per day</p>
+            <div class="btns">
+                <form action="/water/add" method="POST" style="display:inline">
+                    <input type="hidden" name="user" value="<%= user %>" />
+                    <button class="btn-add" type="submit">+ Add Glass</button>
+                </form>
+                <form action="/water/reset" method="POST" style="display:inline">
+                    <input type="hidden" name="user" value="<%= user %>" />
+                    <button class="btn-reset" type="submit">Reset</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

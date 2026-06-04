@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - FitAI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #e9e9ef; color: rgb(14, 14, 14); }
+        nav { background: #f4742a; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; }
+        nav h1 { color: #e3ebea; font-size: 22px; }
+        .nav-right { display: flex; gap: 12px; align-items: center; }
+        .nav-right span { color: #fffcfc; font-size: 14px; }
+        .btn { padding: 9px 18px; border-radius: 8px; border: none; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; }
+        .btn-green { background: #cde1dd; color: #0f0f1a; font-weight: bold; }
+        .btn-outline { background: transparent; color: #fefcfc; border: 1px solid #f6f1f1; }
+        .btn-outline:hover { color: rgb(38, 19, 19); border-color: rgb(2, 1, 1); }
+        .container { padding: 40px; }
+        .welcome { margin-bottom: 30px; }
+        .welcome h2 { font-size: 24px; margin-bottom: 6px; }
+        .welcome p { color: #3b3a3a; font-size: 14px; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .stat-card { background: #c2eec8; padding: 24px; border-radius: 12px; text-align: center; }
+        .stat-card .icon { font-size: 42px; margin-bottom: 10px; }
+        .stat-card h3 { color: #282a29; font-size: 28px; margin-bottom: 6px; }
+        .stat-card p { color: #585656; font-size: 13px; }
+        .menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .menu-card { background: #68b863; padding: 24px; border-radius: 12px; text-align: center; text-decoration: none; transition: transform 0.2s; }
+        .menu-card:hover { transform: translateY(-4px); }
+        .menu-card .icon { font-size: 36px; margin-bottom: 12px; }
+        .menu-card h3 { color: white; font-size: 16px; margin-bottom: 6px; }
+        .menu-card p { color: #552828; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>💪 FitAI</h1>
+        <div class="nav-right">
+            <span>Hello, <%= user.username %></span>
+            <a href="/logout" class="btn btn-outline">Logout</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="welcome">
+            <h2>Good Day, <%= user.username %>! 💪</h2>
+            <p>Your goal: <strong style="color:#610d70"><%= user.goal %></strong></p>
+        </div>
+        <div class="cards">
+            <div class="stat-card">
+                <div class="icon">⚖️</div>
+                <h3><%= user.weight %> kg</h3>
+                <p>Current Weight</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon">📏</div>
+                <h3><%= user.height %> cm</h3>
+                <p>Height</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon">🔢</div>
+                <h3><%= bmi %></h3>
+                <p>BMI — <%= bmiCategory %></p>
+            </div>
+        </div>
+        <div class="menu">
+            <a href="/bmicalculator?user=<%= user.username %>" class="menu-card">
+                <div class="icon">🔢</div>
+                <h3>BMI Calculator</h3>
+                <p>Check your body mass index</p>
+            </a>
+            <a href="/workout?user=<%= user.username %>" class="menu-card">
+                <div class="icon">🏋️</div>
+                <h3>AI Workout Plan</h3>
+                <p>Get a personalized workout</p>
+            </a>
+            <a href="/diet?user=<%= user.username %>" class="menu-card">
+                <div class="icon">🥗</div>
+                <h3>AI Diet Plan</h3>
+                <p>Get diet suggestions</p>
+            </a>
+            <a href="/progress?user=<%= user.username %>" class="menu-card">
+                <div class="icon">📈</div>
+                <h3>Progress Tracker</h3>
+                <p>Track your weight history</p>
+            </a>
+            <a href="/water?user=<%= user.username %>" class="menu-card">
+                <div class="icon">💧</div>
+                <h3>Water Tracker</h3>
+                <p>Stay hydrated today</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
