@@ -23,7 +23,7 @@ A full stack AI-powered fitness web application built with Node.js, Express, Mon
 ## ⚙️ Installation
 
 1. Clone the repository
-   git clone https://github.com/yourusername/fitai.git
+   git clone https://github.com/Aiswaryaachu25/fitai.git
    cd fitai
 
 2. Install dependencies
